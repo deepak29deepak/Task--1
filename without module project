@@ -1,0 +1,136 @@
+print("====================================")
+print("       FAKE NEWS DETECTION")
+print("====================================")
+
+fake_words = [
+    "shocking",
+    "free money",
+    "100% true",
+    "lottery",
+    "guaranteed",
+    "breaking news",
+    "limited offer",
+    "you won't believe",
+    "win a prize",
+    "secret"
+]
+
+all_news = []
+risk_news = []
+category_news = []
+
+while True:
+
+    print("========== MAIN MENU ==========")
+    print("1. Add News")
+    print("2. Search News")
+    print("3. Statistics")
+    print("4. Add Suspicious Word")
+    print("5. Exit")
+
+    choice =input("Enter your choice: ")
+
+    # ADD NEWS
+    if choice == "1":
+        news = input("Enter your news: ").strip()
+        if news == "":
+            print("Please enter some news!")
+            continue
+        risk = 0
+        found_words = []
+
+        for word in fake_words:
+            if word in news.lower():
+                risk += 10
+                found_words.append(word)
+
+        if risk > 100:
+            risk = 100
+
+        if risk >= 50:
+            category = "DANGEROUS"
+        elif risk >= 25:
+            category = "SUSPICIOUS"
+        else:
+            category = "NORMAL"
+
+        all_news.append(news)
+        risk_news.append(risk)
+        category_news.append(category)
+
+        print("News added successfully!")
+        print("News ID:", len(all_news))
+
+        print("\n========== NEWS REPORT ==========")
+        print("News:", news)
+        print("Risk Percentage:", risk, "%")
+        print("Category:", category)
+
+        print("Suspicious Words Found:")
+
+        if found_words:
+            for word in found_words:
+                print("-", word)
+        else:
+            print("No suspicious words found.")
+        if risk >=50:
+            print("WARNING: Verify before sharing!")
+        elif risk >=25:
+            print("CAUTION: Check the original source.")
+        else:
+            print("Low keyword risk. Still verify the news.")
+    # SEARCH NEWS
+    elif choice =="2":
+        if len(all_news) == 0:
+            print("No news available!")
+        else:
+            id = int(input("Enter News ID: "))
+            if id > 0 and id <= len(all_news):
+                print("========== SEARCH RESULT ==========")
+                print("News ID:", id)
+                print("News:", all_news[id - 1])
+                print("Risk:", risk_news[id - 1], "%")
+                print("Category:", category_news[id - 1])
+            else:
+                print("News ID not found!")
+    # STATISTICS
+    elif choice =="3":
+        total = len(all_news)
+        dangerous =category_news.count("DANGEROUS")
+        suspicious =category_news.count("SUSPICIOUS")
+        normal =category_news.count("NORMAL")
+
+        print("========== NEWS STATISTICS ==========")
+        print("Total News Checked:",total)
+        print("Dangerous News:",dangerous)
+        print("Suspicious News:",suspicious)
+        print("Normal News:",normal)
+    # ADD SUSPICIOUS WORD
+    elif choice =="4":
+
+        new_word =input("Enter a suspicious word: ").lower().strip()
+
+        if new_word =="":
+            print("Please enter  valid word!")
+        elif new_word in fake_words:
+            print("word already exists!")
+
+        else:
+            fake_words.append(new_word)
+            print("New suspicious word added successfully!")
+    # EXIT
+    elif choice == "5":
+        print("\nThank you for using Fake News Detection!")
+        break
+    else:
+        print("Invalid choice! Please try again.")
+
+# 1. Dangerous news
+# "Shocking news! A famous technology company has announced a secret offer to provide free money and free smartphones to everyone. You won't believe this amazing opportunity. The company guarantees a lottery prize for all users who register before midnight. This limited offer is available for a short time."
+# "Breaking news! Researchers have announced a new educational programme for college students. The programme provides free learning materials and special training opportunities. However, an online message claims that students can win a prize by registering immediately. Students are advised to check the official website before applying."
+# 3. Normal news
+# "Researchers at a leading university have developed a new water purification technology. The system uses advanced filtration methods to remove harmful substances from drinking water. The research team plans to conduct additional testing before introducing the technology to rural communities."
+# 4. Dangerous news
+# "A shocking message circulating on social media claims that everyone can receive guaranteed free money through a secret government scheme. You won't believe this opportunity! Users are asked to register immediately to win a prize. The limited offer supposedly ends tonight, but no official announcement supports this claim."
+# 5. Suspicious news
+# "Breaking news! A mobile company has announced a new smartphone with improved camera quality and battery performance. The company has also introduced a special promotional event. Some online posts claim that customers can receive free money and win a prize. Customers should verify the offer through the company's official website."
