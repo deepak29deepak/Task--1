@@ -1,0 +1,215 @@
+
+# QUIZ MANAGEMENT SYSTEM
+import time
+import  datetime
+import random
+
+# Quiz time
+Time_Limit = 600
+
+# Store attempted students
+attempted_students = []
+
+while True:
+
+    print("======================================")
+    print("          QUIZ MANAGEMENT")
+    print("======================================")
+    print("1. Start Quiz")
+    print("2. Exit")
+    print("======================================")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+
+        print("======================================")
+        print("          STUDENT REGISTRATION")
+        print("======================================")
+
+        # Student registration
+        name = input("Enter student name: ")
+        student_id = input("Enter student ID: ")
+
+        # Check empty details
+        if name == "" or student_id == "":
+            print("Invalid student details!")
+
+        elif student_id in attempted_students:
+            print("You have already attempted this quiz!")
+
+        else:
+            attempted_students.append(student_id)
+
+            # Questions
+            questions = [
+                {
+                    "question": "Which keyword is used to define a function in Python?",
+                    "options": ["A.function", "B.def", "C.fun", "D.define"],
+                    "answer": "B"
+                },
+                {
+                    "question": "Which data type is immutable in Python?",
+                    "options": ["A.List", "B.Dictionary", "C.Set", "D.Tuple"],
+                    "answer": "D"
+                },
+                {
+                    "question": "Which symbol is used for comments in Python?",
+                    "options": ["A.//", "B.#", "C./*", "D.**"],
+                    "answer": "B"
+                },
+                {
+                    "question": "Which function finds the length of a list?",
+                    "options": ["A.size()", "B.count()", "C.len()", "D.length()"],
+                    "answer": "C"
+                },
+                {
+                    "question": "Which operator checks equality?",
+                    "options": ["A.=", "B.!=", "C.==", "D.>="],
+                    "answer": "C"
+                },
+                {
+                    "question": "Which collection stores key-value pairs?",
+                    "options": ["A.List", "B.Tuple", "C.Set", "D.Dictionary"],
+                    "answer": "D"
+                },
+            ]
+
+            # Quiz rules
+            print("============== QUIZ RULES ==============")
+            print("Total questions       :", len(questions))
+            print("Time limit            : 10 Minutes")
+            print("Correct answer        : +1 Mark")
+            print("Wrong answer          : -0.25 Mark")
+            print("Unanswered question   : 0 Mark")
+            print("You can't skip")
+            print("Only one attempt allowed")
+            print("========================================")
+
+            start = input("Type START to begin: ")
+
+            if start.upper() == "START":
+
+                random.shuffle(questions)
+
+                score = 0
+                correct = 0
+                wrong = 0
+                attempted = 0
+
+                # Start date and time
+                start_date = datetime.datetime.now()
+                start_time = time.time()
+
+                print("========== QUIZ STARTED ==========")
+                print("Start Date:", start_date.strftime("%d-%m-%Y"))
+                print("Start Time:", start_date.strftime("%I:%M:%S %p"))
+
+                i = 0
+
+                for q in questions:
+
+                    i = i + 1
+
+                    elapsed = time.time() - start_time
+
+                    if elapsed >= Time_Limit:
+                        print("\nTime is over!")
+                        break
+
+                    print("Question", i)
+                    print(q["question"])
+
+                    for option in q["options"]:
+                        print(option)
+
+                    answer = input("Enter answer (A/B/C/D): ").upper()
+
+                    while answer not in ["A", "B", "C", "D"]:
+                        print("Invalid option!")
+                        answer = input("Enter A, B, C or D: ").upper()
+
+                    attempted += 1
+
+                    if answer == q["answer"]:
+                        print("Correct answer!")
+                        score += 1
+                        correct += 1
+
+                    else:
+                        print("Wrong answer!")
+                        print("Correct answer:", q["answer"])
+                        score -= 0.25
+                        wrong += 1
+
+                # Calculate time
+                end_time = time.time()
+                time_taken = int(end_time - start_time)
+
+                # End date and time
+                end_date = datetime.datetime.now()
+
+                # Calculate result
+                percentage = (score / len(questions)) * 100
+
+                if percentage >= 80:
+                    grade = "A"
+
+                elif percentage >= 60:
+                    grade = "B"
+
+                elif percentage >= 40:
+                    grade = "C"
+
+                else:
+                    grade = "Needs Improvement"
+
+                # Quiz result
+                print("======================================")
+                print("              QUIZ RESULT")
+                print("======================================")
+
+                print("Student Name:", name)
+                print("Student ID:", student_id)
+
+                print("Start Date:", start_date.strftime("%d-%m-%Y"))
+                print("Start Time:", start_date.strftime("%I:%M:%S %p"))
+                print("End Date:", end_date.strftime("%d-%m-%Y"))
+                print("End Time:", end_date.strftime("%I:%M:%S %p"))
+
+                print("--------------------------------------")
+
+                print("Total Questions:", len(questions))
+                print("Correct Answers:", correct)
+                print("Wrong Answers:", wrong)
+                print("Unanswered:", len(questions) - attempted)
+                print("Final Score:", score)
+                print("Percentage:", round(percentage, 2), "%")
+                print("Grade:", grade)
+                print("Time Taken:", time_taken, "seconds")
+
+                print("======================================")
+
+                # Feedback
+                if percentage >= 80:
+                    print("Excellent Performance!")
+
+                elif percentage >= 60:
+                    print("Good Performance!")
+
+                elif percentage >= 40:
+                    print("Keep Practising!")
+
+                else:
+                    print("More Preparation Needed!")
+
+            else:
+                print("Quiz cancelled!")
+
+    elif choice == "2":
+
+        print("Thank you for using Quiz Management!")
+        break
+
+    else:
+        print("Invalid choice! Please try again.")
