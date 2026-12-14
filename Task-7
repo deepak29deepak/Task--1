@@ -1,0 +1,103 @@
+#line plot
+import matplotlib.pyplot as plt
+# students=["deepak","Hari","Rajan","Gokul","Mani"]
+# marks=[80,70,60,60,60]
+# plt.plot(students,marks)
+# plt.title("student marks")
+# plt.xlabel("student")
+# plt.ylabel("marks")
+# plt.show()
+
+# months=["Jan","feb","mar","apr","may","jun"]
+# temp=[32,25,35,40,36,29]
+# plt.plot(months,temp)
+# plt.xlabel("Months")
+# plt.ylabel("Temperature")
+# plt.show()
+
+# subjects=["maths","science","english","social","python"]
+# student_marks=[80,70,50,60,80]
+# plt.plot(subjects,student_marks)
+# plt.xlabel('subjects')
+# plt.ylabel('scores')
+# plt.show()
+
+#Bar plot
+# students=["deepak","Hari","Rajan","Gokul","Mani"]
+# marks=[80,70,60,60,60]
+# plt.bar(students,marks)
+# plt.title("student marks")
+# plt.xlabel("student")
+# plt.ylabel("marks")
+# plt.show()
+
+# product=["pencil","pen","scale","eraser"]
+# sales=[11,15,6,10]
+# plt.bar(sales)
+# plt.xlabel("product")
+# plt.ylabel("sales")
+# plt.show()
+
+# students=[60,35,50,60,20]
+# dept=["IT","Mech","Ece","Mba","Cse"]
+# plt.bar(students,dept)
+# plt.title("students and department")
+# plt.ylabel("department")
+# plt.xlabel("students")
+# plt.show()
+
+#Scatter plot
+# x=[2,4,6,8,10]
+# y=[10,20,30,40,50]
+# plt.scatter(x, y, color='red')
+# plt.title("Python")
+# plt.show()
+
+# x=[5,6,7,6,5]
+# y=[80,60,78,90,40]
+# plt.scatter(x,y,color='red')
+# plt.xlabel("Study hour")
+# plt.ylabel("Marks obtained")
+# plt.show()
+
+
+# x=[1,2,3,4,5,6]
+# y=[10,20,30,40,50,25]
+# plt.scatter(x,y,color='red')
+# plt.show()
+
+#HISTOGRAM
+# marks=[10,20,15,16,17,18,19,20,15,30]
+# plt.hist(marks)
+# plt.title("Histogram")
+# plt.xlabel("Students")
+# plt.ylabel("Marks")
+# plt.show()
+
+# age=[12,15,16,18,23,24,56,36,35,15,45,34,23,13,14,15]
+# plt.hist(age)
+# plt.title("Age Distribution")
+# plt.xlabel("Age")
+# plt.show()
+
+# mark=[70,60,79,85,94,56]
+# plt.hist(mark,bins=5)
+# plt.title('Marks')
+
+#Scipy
+#Part-A
+import scipy as s
+from scipy import constants
+# print("Speed of light",constants.c)
+# print("Gravity:",constants.g)
+# print("Pi:",constants.pi)
+# print("standard gravity",constants.psi)
+
+
+#Mean value
+from scipy import stats
+# marks=[50,60,70,80,90]
+# print("Mean:",stats.tmean(marks))
+# numbers=[10,20,20,30,40,20,50]
+# print("Mode:",stats.mode(numbers))
+
