@@ -101,3 +101,145 @@ from scipy import stats
 # numbers=[10,20,20,30,40,20,50]
 # print("Mode:",stats.mode(numbers))
 
+#mean and mode
+# student_mark=[60,50,70,50,80,96,78,60,78,98]
+# print("Mean:",stats.tmean(student_mark))
+# print("Mode:",stats.mode(student_mark))
+
+#Optimization
+#min value
+from scipy import optimize
+from scipy.optimize import minimize
+# def fun(x):
+#     return x**2+5*x+6
+# result=minimize(fun,0)
+# print("Minimum value:",result.fun)
+
+# def fun(x):
+#     return x**2-4*x+4
+# result=minimize(fun,0)
+# print("Minimum value:",result.fun)
+
+# def fun(x):
+    # return x**2+6*x+8
+# result=minimize(fun,0)
+# print("Minimum point:", result.x)
+
+#Part-3 Drawing
+#turtle
+import turtle
+# t=turtle.Turtle()
+# t.shape("turtle")
+# t.forward(150)
+# turtle.done()
+
+#Triangle
+# t=turtle.Turtle()
+# for i in range(3):
+#     t.forward(100)
+#     t.left(120)
+# turtle.done()
+
+#SQuare
+# t=turtle.Turtle()
+# for i in range(4):
+#     t.forward(100)
+#     t.left(90)
+#turtle.done()
+
+#Rectangle
+# t = turtle.Turtle()
+# for i in range(2):
+#     t.forward(150)
+#     t.left(90)
+#     t.forward(80)
+#     t.left(90)
+# turtle.done()
+
+#Circle
+# t=turtle.Turtle()
+# t.circle(100)
+# turtle.done()
+
+#Part-B
+# creative drawing
+# t=turtle.Turtle()
+# color=["red","blue","green","orange"]
+# for i in range(36):
+#     t.color(color[i%4])
+#     t.forward(100)
+#     t.right(100)
+#     t.right(90)
+# turtle.done()
+
+#Hexagon
+# t=turtle.Turtle()
+# for i in range(6):
+#     t.forward(100)
+#     t.right(60)
+# turtle.done()
+
+#Pentagon
+# t=turtle.Turtle()
+# for i in range(5):
+#     t.forward(100)
+#     t.right(72)
+# turtle.done()
+
+# t=turtle.Turtle()
+# for i in range(6):
+#     t.forward(150)
+#     t.right(140)
+# turtle.done()
+
+#flower
+
+# t = turtle.Turtle()
+# t.speed(100)
+# colors = ["red", "yellow", "pink", "purple"]
+# for i in range(12):
+#     t.color(colors[i % 4])
+#     t.circle(100)
+#     # t.righ..
+# turtle.done()
+
+
+#Part-4
+# mini projects
+# student marks
+# students =[]
+# marks =[]
+# for i in range(5):
+#     name = input("Enter student {i} Name: ")
+#     mark = int(input("Enter student {i} marks: "))
+#     students.append(name)
+#     marks.append(mark)
+# plt.bar(students, marks)
+# plt.title("Student Marks")
+# plt.xlabel("Student")
+# plt.ylabel("Marks")
+# plt.show()
+
+#SALES
+# month=["Jan","feb","Mar","apr","May","June"]
+# sales=[12000,15000,6000,12000,19000,3000]
+# plt.plot(month,sales)
+# plt.xlabel("Month")
+# plt.ylabel("Sales")
+# plt.show()
+
+#House.....
+# t=turtle.Turtle()
+# for i in range(3):
+#     t.forward(100)
+#     t.left(120)
+#     t.forward(100)
+#     t.left(90)
+# turtle.done()
+
+#Student Performance
+# marks=[70,60,80,90,89,90,78]
+# print("Mean:",stats.tmean(marks))
+# print("Mode:",stats.mode(marks))
+# plt.hist(marks)
+# plt.show()
