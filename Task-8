@@ -1,0 +1,231 @@
+#file handling
+# f=open("welcome.txt","w")
+# f.write("Welcome to Python Programming")
+# print("File created and written")
+# f.close()
+
+
+# f=open("Student.txt","w")
+# f.write(("Name:Deepak\n"
+#           "Dept:IT\n"
+#           "Age:19\n"
+#           "Mark:86"))
+# f.close()
+# #read
+# f=open("Student.txt","r")
+# r=f.read()
+# print(r)
+# f.close()
+
+# f=open("Student.txt","a")
+# f.write("phone no:7904204349")
+# f.close()
+
+import os
+# print(os.path.exists("Student.txt"))
+
+
+# import os
+# f=("old.txt")
+# if os.path.exists(f):
+#     os.remove(f)
+#     print("File deleted")
+# else:
+#     print("File does not exist")
+
+
+# f=open("Student.txt","r")
+# for line in f:
+    # print(line.strip())
+# f.close()
+
+# with open("hii","w") as f:
+#     f.write(("Hiii\n"
+#              "Today is wednesday\n"
+#              "Im so tired\n"))
+# f.close()
+
+#part-2
+# with open("Student.txt","r")as f:
+#     a=f.read()
+#     b=a.strip()
+# print("Total:",len(a))
+# f.close()
+
+
+# with open("Student.txt","r") as f:
+#   t=f.read()
+#   words=t.split()
+#   print("Total words:",len(words))
+# f.close()
+
+
+# with open("Student.txt","r") as f:
+#   l=f.readlines()
+#   count=len(l)
+# print(f"Total lines:",count)
+# f.close()
+
+# a=0
+# with open("Student.txt","r") as f:
+#     for l in f:
+#         a+=l.lower().count("a")
+# print(f"The letter 'a' appears",a,"times.")
+# f.close()
+
+
+# f=open("names.txt","w")
+# f.write("student 1-Deepak\n")
+# f.write("student 2-Hari\n")
+# f.write("student 3-bala\n")
+# f.write("student 4-gokul\n")
+# f.write("student 5-shelby\n")
+# f.close()
+
+# f=open("student.txt","r")
+# for line in f:
+#     if "Python" in line:
+#         print(line)
+# f.close()
+
+
+#Part-3
+# try:
+#     a=int(input("enter num:"))
+# except ValueError:
+#     print("it is not  number")
+
+# try:
+#     a=int(input("enter a :"))
+#     b=int(input("enter b :"))
+#     c=a/b
+# except ZeroDivisionError:
+#     print("division by zero")
+
+
+# try:
+#     a="hey"+ 6
+# except TypeError:
+#  print("Type Error")
+
+#
+# try:
+#     a=[1,2,3,4,5]
+#     print(a[10])
+# except IndexError:
+#     print("Index out of range")
+
+
+# try:
+#     a={"Name":"hari","Course":"Python"}
+#     print(a["age"])
+# except KeyError:
+#       print("age not found")
+
+# age=int(input("Enter age: "))
+# if age < 18:
+#     raise ValueError("Not eligible")
+# else :
+#     print("Eligible")
+
+
+#Part-4
+# try:
+#  a=int(input("Enter a :"))
+#  b=int(input("Enter b :"))
+#  c=a/b
+# except ZeroDivisionError:
+#     print("Division Error")
+# except ValueError:
+#     print("Value Error")
+
+
+# try:
+#     a=int(input("Enter a:"))
+# except ValueError:
+#     print("Invalid!!! Enter number")
+# else:
+#     if a > 0:
+#         print("Positive")
+#     else:
+#         print("Negative")
+
+# x=int(input("Enter Num:"))
+# if x<0:
+#     raise ValueError("Negative")
+# else:
+#     print("Valid")
+
+# try:
+#     f=open("Python.txt","r")
+# except FileNotFoundError:
+#     print("File not found")
+
+#
+# try:
+#     a=int(input("Enter a Number:"))
+#     b=int(input("Enter a Number:"))
+#     c=a/b
+# except ValueError:
+#     print("Value Error")
+# except ZeroDivisionError:
+#     print("Cannot divide by zero")
+# except TypeError:
+#     print("invalid")
+
+
+#scenario based
+# name = input("Enter Student Name: ")
+# dept = input("Enter Dept Name: ")
+# year = input("Enter Year: ")
+# course = input("Enter Course Name: ")
+#
+# f=open("Studentlist.txt", "w")
+# f.write(f"Name of the student:{name}\n")
+# f.write(f"Department:{dept}")
+# f.write(f"Year:{year}\n")
+# f.write(f"Course:{course}\n")
+# print("Details added successfully")
+#
+# f=open("Studentlist.txt","r")
+# details=f.readlines()
+# print(details)
+
+
+# students=[]
+# f=open("attendance.txt","a")
+# students.append("messi")
+# students.append("ronaldo")
+# students.append("neymar")
+# for name in students:
+#     f.write(name+"\n")
+# f.close()
+# f=open("attendance.txt","r")
+# print(f.read())
+# f.close()
+
+# f=open("marks.txt","w")
+# f.write("80\n")
+# f.write("90\n")
+# f.write("85\n")
+# f.close()
+# f = open("marks.txt","r")
+# total = 0
+# for line in f:
+#     total =total+int(line)
+# print("Total Marks:",total)
+# f.close()
+
+# age=int(input("Enter your age: "))
+# if age < 18:
+#     raise ValueError("Access denied")
+# else:
+#     print("Allowed")
+
+# import os
+# file= input("Enter file name: ")
+# if os.path.exists(file):
+#     with open(file, "r") as file:
+#         print(file.read())
+# else:
+#     print("File Not Found")
