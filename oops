@@ -9,7 +9,6 @@
 # d=Dog()
 # d.fun1()
 # d.sound()
-from Scripts.python import student
 
 #multiple inheritance
 
