@@ -1,0 +1,257 @@
+#inheritance
+# class Animal:
+#     def fun1(self):
+#         print("Animal")
+#
+# class  Dog(Animal):
+#         def sound(self):
+#             print("Dog Barks")
+# d=Dog()
+# d.fun1()
+# d.sound()
+from Scripts.python import student
+
+#multiple inheritance
+
+# class Father:
+#     def father(self):
+#         print("Father of child")
+# class Mother:
+#     def mother(self):
+#         print("Mother of child")
+# class Child(Father, Mother):
+#     def child(self):
+#         print("Child")
+# f=Father()
+# m=Mother()
+# c=Child()
+# c.father()
+# c.mother()
+# c.child()
+
+#multilevel inheritance
+# class Grandfather:
+#     def grandfather(self):
+#         print("Grandfather")
+# class Father(Grandfather):
+#     def father(self):
+#         print("Father")
+# class son(Father):
+#     def son(self):
+#         print("Son")
+# g=Grandfather()
+# f=Father()
+# s=son()
+# g.grandfather()
+# f.father()
+# s.son()
+# s.grandfather()
+
+#hierachical Inheritance
+# class Vehicle:
+#     def fun1(self):
+#         print("Vehicle")
+# class car(Vehicle):
+#     def fun2(self):
+#         print("car")
+# class bike(Vehicle):
+#     def fun3(self):
+#         print("bike")
+# v=Vehicle()
+# c=car()
+# b=bike()
+# v.fun1()
+# c.fun1()
+# c.fun2()
+# b.fun1()
+# b.fun3()
+
+#Hybrid
+# class Person:
+#     def fun1(self):
+#         print("Person")
+# class Student(Person):
+#     def fun2(self):
+#         print("Student")
+# class Employee(Person):
+#     def fun3(self):
+#         print("Employee")
+# class WorkingStudent(Student,Employee):
+#     def fun4(self):
+#         print("WorkingStudent")
+# p=Person()
+# s=Student()
+# e=Employee()
+# w=WorkingStudent()
+# p.fun1()
+# s.fun1()
+# s.fun2()
+# e.fun1()
+# e.fun3()
+# w.fun1()
+# w.fun2()
+# w.fun3()
+
+
+#Encapsulation
+##public
+# class Student:
+#     def __init__(self,name):
+#         self.name = name
+#         Student1= Student("Deepak")
+#         print(Student1.name)
+
+#protected
+# class Employee:
+#     def __init__(self,salary):
+#         self._salary = salary
+#     def salary(self):
+#         return self._salary
+# e=Employee(salary=100000)
+# print(e.salary())
+
+#Private
+...
+
+
+##ABSTRACTION
+# from abc import ABC, abstractmethod
+# class Animal(ABC):
+#     @abstractmethod
+#     def sound(self):
+#         pass
+# class Dog(Animal):
+#     def sound(self):
+#         return "Barks"
+#
+# d=Dog()
+# print(d.sound())
+
+#ABC with multiple classes
+# from abc import ABC, abstractmethod
+# class Shape(ABC):
+#     @abstractmethod
+#     def area(self):
+#         pass
+# class Rectangle(Shape):
+#     def area(self):
+#         return "L*B"
+# class Circle(Shape):
+#     def area(self):
+#         return "(2*3.14*r**2)"
+# rectangle = Rectangle()
+# circle = Circle()
+# print(rectangle.area())
+# print(circle.area())
+
+
+
+#ABC with Payment
+# from abc import ABC, abstractmethod, abstractclassmethod
+# class Payment(ABC):
+#     @abstractmethod
+#     def pay(self):
+#         pass
+# class UPI(Payment):
+#     def pay(self):
+#         return " payment done in UPI"
+# class CreditCard(Payment):
+#     def pay(self):
+#         return " payment done in Credit Card"
+# u=UPI()
+# c=CreditCard()
+# print(u.pay())
+# print(c.pay())
+
+#ABC with vehicle
+# from abc import ABC, abstractmethod, abstractclassmethod
+# class Vehicle(ABC):
+#     @abstractmethod
+#     def start(self):
+#         pass
+# class Car(Vehicle):
+#     def start(self):
+#         return "Car is started using key"
+# class bike(Vehicle):
+#     def start(self):
+#         return ("Bike is started with kick start")
+#
+# c=Car()
+# b=bike()
+# print(c.start())
+# print(b.start())
+
+#ABC with Emplyoee
+# from abc import ABC, abstractmethod, abstractclassmethod
+# class Employee(ABC):
+#     @abstractmethod
+#     def calculate_salary(self):
+#         pass
+# class FulltimeEmployee(Employee):
+#     def calculate_salary(self):
+#         return 30000
+# class ParttimeEmployee(Employee):
+#     def calculate_salary(self):
+#         return 15000
+# f=FulltimeEmployee()
+# p=ParttimeEmployee()
+# print(f.calculate_salary())
+# print(p.calculate_salary())
+
+#Mixed oops
+# class Person:
+#  def __init__(self, name, age):
+#     self.name = name
+#     self.age = age
+#     person1=Person("John", 18)
+# class Student(Person):
+#     def __init__(self, name, age):
+#         super().__init__(name, age)
+#         self.name = name
+#         self.age = age
+#         student1=Student("deepak", 19)
+# class Teacher(Person):
+#     def __init__(self, name, age):
+#         super().__init__(name, age)
+#         self.name = name
+#         self.age = age
+#         teacher1=Teacher("Hari", 18)
+
+
+
+#calculator
+# from abc import ABC, abstractmethod
+# class Calculator(ABC):
+#     @abstractmethod
+#     def calculate(self,x,y):
+#         pass
+# class Addition(Calculator):
+#     def calculate(self,x,y):
+#         return x + y
+# class Subtraction(Calculator):
+#     def calculate(self,x,y):
+#         return x - y
+# a=Addition()
+# b=Subtraction()
+# result1=a.calculate(10,20)
+# result2=b.calculate(100,50)
+# print("Addition: ",result1)
+# print("Subtraction: ",result2)
+
+#override
+# class Vehicle:
+#     def start(self):
+#         print("Vehicle is starting")
+# class Car(Vehicle):
+#     def start(self):
+#         print("Car has been started")
+# class bike(Vehicle):
+#     def start(self):
+#         print("Bike has been started")
+# 
+# v=Vehicle()
+# c=Car()
+# b=bike()
+# v.start()
+# c.start()
+# b.start()
