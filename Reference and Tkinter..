@@ -1,0 +1,185 @@
+#iterator
+# students=["Deepak","hari","Mathiraj","Badriga","Keerthi"]
+# it=iter(students)
+# print(next(it))
+# print(next(it))
+# print(next(it))
+# print(next(it))
+# print(next(it))
+
+
+#2
+# num=[1,2,3,4,5,6,7,8,9,10]
+# it=iter(num)
+# print(next(it))
+# print(next(it))
+# print(next(it))
+# print(next(it))
+# print(next(it))
+
+#fruits
+# try:
+#  fruits=["apple","Banana","orange"]
+#  it=iter(fruits)
+#  print(next(it))
+#  print(next(it))
+#  print(next(it))
+#  print(next(it))
+# except StopIteration:
+#     print("No more fruits!")
+
+#GENERATOR
+# def my_generator():
+#     yield 1
+#     yield 2
+#     yield 3
+#     yield 4
+#     yield 5
+#     yield 6
+#     yield 7
+#     yield 8
+#     yield 9
+#     yield 10
+# gen=my_generator()
+# print(next(gen))
+# print(next(gen))
+# print(next(gen))
+# print(next(gen))
+# print(next(gen))
+# print(next(gen))
+# print(next(gen))
+# print(next(gen))
+# print(next(gen))
+# print(next(gen))
+
+#odd
+# def my_generator():
+#     for i in range(1,21):
+#         yield i
+# gen = my_generator()
+# for value in gen:
+#     if value % 2 != 0:
+#         print(value)
+
+# def my_generator():
+#     for i in range(1,11):
+#         yield i
+# generator = my_generator()
+# for i in generator:
+#  print(i*5)
+
+
+# def my_generator():
+#     for i in range(1,11):
+#         yield i
+# generator = my_generator()
+# for i in generator:
+#  print(i**2)
+
+
+#closure
+# def outer():
+#     message = "Welcome hari"
+#
+#     def inner():
+#         print(message)
+#
+#     return inner
+#
+# result = outer()
+# result()
+
+#
+# #
+# def outer():
+#     a=int(input("enter the number:"))
+#     b=int(input("enter the number:"))
+#
+#     def inner():
+#         print(a+b)
+#
+#     return inner
+#
+# result = outer()
+# result()
+
+#click counter.....
+
+
+
+#tkinter
+# import tkinter as tk
+# root = tk.Tk()
+# root.title("Messi")
+# (root.config(background="blue"))
+# root.mainloop()
+#label
+# import tkinter as tk
+#
+# root = tk.Tk()
+# root.title("Messi")
+# root.config(bg="white")
+#
+# name = tk.Label(root, text="Messi", bg="white", padx=10, pady=10)
+# age= tk.Label(root, text=20, bg="white", padx=20, pady=10)
+# dept = tk.Label(root, text="INFORMATION TECHNOLOGY", bg="white", padx=50, pady=10)
+#
+# name.pack()
+# age.pack()
+# dept.pack()
+# root.mainloop()
+
+#customized
+# import tkinter as tk
+# root = tk.Tk()
+# root.title("Welcome")
+# root.geometry("800x500")
+# label = tk.Label(root, text="Welcome da Mame !!",font=("Arial", 20))
+# label.pack()
+# root.mainloop()
+
+
+#BUTTON
+# import tkinter as tk
+# root = tk.Tk()
+# root.title("Button Demo")
+# def button():
+#  label = tk.Label(root, text="Text Changed!!!",padx=10,pady=10)
+#  label.pack()
+# button = tk.Button(root, text="Change Text", command=button)
+# button.pack()
+# root.mainloop()
+
+
+
+# import tkinter as tk
+# root = tk.Tk()
+# root.title("Button Demo")
+# def button():
+#  label = tk.Label(root,text="Welcome",bg="green")
+#  label.pack()
+# button1 = tk.Button(root, text=" Change Background", command=button)
+# button1.pack()
+# label1 = tk.Label(root,text="click to display messgae")
+# label1.pack()
+# button2 = tk.Button(root, text="Display",command=button)
+# button2.pack()
+# root.mainloop()
+
+
+# 
+# import tkinter as tk
+# root = tk.Tk()
+# root.title("Button Demo")
+# def button():
+#  label = tk.Label(root,text="Welcome",bg="green")
+#  label.pack()
+# button1 = tk.Button(root, text=" Change Background", command=button)
+# button1.pack()
+# label1 = tk.Label(root,text="click to display messgae")
+# label1.pack()
+# button2 = tk.Button(root, text="Display",command=button)
+# button2.pack()
+# clear_btn = tk.Button(root,text="Clear",command=clear)
+# clear_btn.pack(pady=5)
+# root.mainloop()
